@@ -1,0 +1,26 @@
+name: Java CI with Gradle
+
+on:
+  push:
+    branches: [ "master", "main" ] # Chạy khi bạn push code lên nhánh master hoặc main
+  pull_request:
+    branches: [ "master", "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # Chạy trên hệ điều hành Ubuntu ảo của GitHub
+
+    steps:
+      - uses: actions/checkout@v4 # Bước lấy code từ repository
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Run Tests
+        run: ./gradlew test # Lệnh tự động chạy tất cả các Unit Test bạn đã viết
